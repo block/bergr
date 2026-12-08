@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"]
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "packageRules": [
+    {
+      "description": "reqsign-core must match the major version used by iceberg-storage-opendal, whose ProvideCredential trait we implement; bump it alongside iceberg instead.",
+      "matchPackageNames": ["reqsign-core"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
 }
